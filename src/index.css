@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Display typography helpers matching Figma condensed brutalist aesthetic */
+.font-hero-display {
+  font-family: 'Druk Cond Trial', 'Barlow Condensed', 'Anton', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.font-nav-display {
+  font-family: 'Druk Trial', 'Barlow Condensed', 'Oswald', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.font-headline-italic {
+  font-family: 'Dharma Gothic M', 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.font-footer-brand {
+  font-family: 'Druk Cond Trial', 'Barlow Condensed', 'Anton', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.font-email-display {
+  font-family: 'Coolvetica', 'Space Grotesk', 'Poppins', sans-serif;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6e63ff;
+  border-radius: 9999px;
+  border: 2px solid #f4f4f6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4337ed;
+}
+
+/* Varen-inspired minimal architectural grid & dot backgrounds */
+.bg-varen-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(110, 99, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 99, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-varen-dots-light {
+  background-image: radial-gradient(rgba(23, 20, 58, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-varen-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-varen-dots-lime {
+  background-image: radial-gradient(rgba(23, 20, 58, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle tactile editorial noise overlay */
+.varen-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Infinite smooth marquee rows for UI/UX section */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 42s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 46s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
