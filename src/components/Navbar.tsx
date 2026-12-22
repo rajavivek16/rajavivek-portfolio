@@ -56,10 +56,13 @@ export default function Navbar({
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-30 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-4 md:pt-5 flex items-center justify-between"
       >
-        {/* Left spacer on desktop hero to mirror Figma's centered-left RV badge alignment */}
-        {!isWorkHeader && (
-          <div className="hidden lg:block lg:w-[240px] xl:w-[380px]" aria-hidden="true" />
-        )}
+        {/* Left spacer on desktop hero; balanced spacer on mobile so RV. centers cleanly away from left strap */}
+        {!isWorkHeader ? (
+          <>
+            <div className="w-11 md:hidden" aria-hidden="true" />
+            <div className="hidden lg:block lg:w-[240px] xl:w-[380px]" aria-hidden="true" />
+          </>
+        ) : null}
 
         {/* Coral Red Monogram Box (#e04e4e) */}
         <motion.button
@@ -67,9 +70,9 @@ export default function Navbar({
           onClick={() => onNavigateHome('top')}
           whileHover={{ scale: 1.05, rotate: -2 }}
           whileTap={{ scale: 0.96 }}
-          className="relative inline-flex items-center justify-center bg-[#e04e4e] w-[58px] h-[58px] md:w-[77px] md:h-[77px] shadow-[5px_4px_0px_0px_#000000] md:shadow-[6px_4px_0px_0px_#000000] select-none cursor-pointer"
+          className="relative inline-flex items-center justify-center bg-[#e04e4e] w-[52px] h-[52px] md:w-[77px] md:h-[77px] shadow-[4px_4px_0px_0px_#000000] md:shadow-[6px_4px_0px_0px_#000000] select-none cursor-pointer"
         >
-          <span className="font-hero-display text-white text-[42px] md:text-[60px] leading-none tracking-[0.01em] translate-x-[1px]">
+          <span className="font-hero-display text-white text-[36px] md:text-[60px] leading-none tracking-[0.01em] translate-x-[1px]">
             {PORTFOLIO_INFO.monogram}
           </span>
         </motion.button>

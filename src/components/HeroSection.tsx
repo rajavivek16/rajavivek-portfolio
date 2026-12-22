@@ -48,7 +48,7 @@ export default function HeroSection({
       id="top"
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[680px] sm:min-h-[760px] lg:min-h-[810px] bg-[#6e63ff] overflow-hidden flex flex-col justify-between"
+      className="relative w-full min-h-[88svh] sm:min-h-[760px] lg:min-h-[810px] bg-[#6e63ff] overflow-hidden flex flex-col justify-between"
     >
       {/* Varen-inspired minimal architectural grid + subtle mouse spotlight */}
       <div className="pointer-events-none absolute inset-0 bg-varen-grid-dark opacity-70" />
@@ -66,7 +66,7 @@ export default function HeroSection({
         initial={{ x: -80, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none select-none absolute left-0 top-0 z-10 origin-top-left scale-[0.52] sm:scale-[0.78] lg:scale-100"
+        className="pointer-events-none select-none absolute left-0 top-0 z-10 origin-top-left scale-[0.42] sm:scale-[0.74] lg:scale-100"
       >
         {/* Pink dashed diagonal ribbon */}
         <div className="absolute -left-[238px] -top-[240px] w-[612.607px] h-[877.03px] flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function HeroSection({
         initial={{ x: 90, y: -40, opacity: 0 }}
         animate={{ x: 0, y: 0, opacity: 1 }}
         transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none select-none absolute right-0 top-0 z-10 origin-top-right scale-[0.55] sm:scale-[0.78] lg:scale-100"
+        className="pointer-events-none select-none absolute right-0 top-0 z-10 origin-top-right scale-[0.45] sm:scale-[0.74] lg:scale-100"
       >
         <div className="absolute -right-[430px] -top-[215px] w-[746.457px] h-[727.014px] flex items-center justify-center">
           <div className="flex-none rotate-[6.24deg]">
@@ -145,20 +145,20 @@ export default function HeroSection({
       {/* Center Hero Content */}
       <motion.div
         style={{ y: titleY, opacity: opacityFade }}
-        className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 sm:px-8 pt-10 pb-14 text-center max-w-[1440px] mx-auto w-full"
+        className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 sm:px-8 pt-8 pb-10 sm:pt-10 sm:pb-14 text-center max-w-[1440px] mx-auto w-full"
       >
-        <div className="overflow-hidden mb-4 sm:mb-6">
+        <div className="overflow-hidden mb-5 sm:mb-6">
           <motion.p
             initial={{ y: '100%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="font-poppins font-semibold text-white text-[11px] sm:text-sm md:text-[20px] tracking-[0.14em] sm:tracking-[0.18em]"
+            className="font-poppins font-semibold text-white text-[10px] sm:text-sm md:text-[20px] tracking-[0.12em] sm:tracking-[0.18em] px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm sm:bg-transparent sm:border-0 sm:p-0 sm:backdrop-blur-none"
           >
             {PORTFOLIO_INFO.roles}
           </motion.p>
         </div>
 
-        {/* Giant 3D Layered Display Name (#e8ff78 over black) with subtle pointer depth */}
+        {/* Giant 3D Layered Display Name (self-hosted Druk Cond Trial Super Italic) */}
         <motion.div
           style={{ x: smoothX, y: smoothY }}
           initial={{ opacity: 0, scale: 0.92, y: 36 }}
@@ -169,11 +169,11 @@ export default function HeroSection({
         >
           <h1
             aria-hidden="true"
-            className="font-hero-display text-black text-[22vw] sm:text-[185px] md:text-[240px] lg:text-[320px] xl:text-[399px] leading-[0.86] translate-x-[5px] sm:translate-x-[8px] translate-y-[2px] whitespace-nowrap"
+            className="font-hero-display text-black text-[27vw] sm:text-[210px] md:text-[260px] lg:text-[340px] xl:text-[399px] leading-[0.86] translate-x-[4px] sm:translate-x-[8px] translate-y-[2px] whitespace-nowrap"
           >
             {PORTFOLIO_INFO.name}
           </h1>
-          <h1 className="font-hero-display text-[#e8ff78] text-[22vw] sm:text-[185px] md:text-[240px] lg:text-[320px] xl:text-[399px] leading-[0.86] absolute inset-0 whitespace-nowrap">
+          <h1 className="font-hero-display text-[#e8ff78] text-[27vw] sm:text-[210px] md:text-[260px] lg:text-[340px] xl:text-[399px] leading-[0.86] absolute inset-0 whitespace-nowrap">
             {PORTFOLIO_INFO.name}
           </h1>
         </motion.div>
@@ -182,10 +182,33 @@ export default function HeroSection({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.42 }}
-          className="font-poppins font-normal text-white/95 text-sm sm:text-lg md:text-[24px] leading-relaxed max-w-[1109px] mt-6 sm:mt-8 px-2"
+          className="font-poppins font-normal text-white/95 text-sm sm:text-lg md:text-[24px] leading-relaxed max-w-[1109px] mt-5 sm:mt-8 px-2"
         >
           {PORTFOLIO_INFO.heroTagline}
         </motion.p>
+
+        {/* Mobile Quick Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.5 }}
+          className="sm:hidden mt-6 flex items-center justify-center gap-3 w-full max-w-[320px]"
+        >
+          <button
+            type="button"
+            onClick={onNavigateWork}
+            className="flex-1 py-2.5 px-4 rounded-full bg-[#e8ff78] text-black font-poppins font-bold text-xs tracking-wider uppercase shadow-[4px_4px_0px_#000] active:translate-y-0.5 transition"
+          >
+            View Work
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateHome('contact')}
+            className="flex-1 py-2.5 px-4 rounded-full bg-black/25 border border-white/30 text-white font-poppins font-semibold text-xs tracking-wider uppercase backdrop-blur-sm active:translate-y-0.5 transition"
+          >
+            Contact Me
+          </button>
+        </motion.div>
 
         <motion.button
           type="button"
@@ -194,7 +217,7 @@ export default function HeroSection({
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
           aria-label="Scroll to About section"
-          className="mt-8 inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-white/80 hover:text-[#e8ff78] transition-colors group cursor-pointer"
+          className="mt-7 sm:mt-8 inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-white/80 hover:text-[#e8ff78] transition-colors group cursor-pointer"
         >
           <span>Scroll to explore</span>
           <motion.span

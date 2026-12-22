@@ -58,23 +58,22 @@ export default function ProcessSection({ onStartProject }: ProcessSectionProps) 
             </motion.h2>
           </div>
 
-          {/* 5 Interactive Process Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+          {/* 5 Interactive Process Cards (compact horizontal rows on mobile, 5 vertical cards on desktop) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5">
             {PROCESS_STEPS.map((step, idx) => {
               const isHovered = hoveredStep === step.number;
               return (
                 <motion.div
                   key={step.number}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -8, scale: 1.02 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -6, scale: 1.02 }}
                   onMouseEnter={() => setHoveredStep(step.number)}
                   onMouseLeave={() => setHoveredStep(null)}
-                  className="relative rounded-[24px] bg-[#4337ed]/95 backdrop-blur-sm border border-[#786AFF] p-6 sm:p-6 min-h-[215px] flex flex-col justify-between overflow-hidden cursor-default transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(23,20,58,0.42)]"
+                  className="relative rounded-[20px] sm:rounded-[24px] bg-[#4337ed]/95 backdrop-blur-sm border border-[#786AFF] p-4 sm:p-6 min-h-0 sm:min-h-[215px] flex flex-col justify-between overflow-hidden cursor-default transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(23,20,58,0.42)]"
                 >
-                  {/* Subtle radial glow matching each badge color on hover */}
                   <div
                     className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl transition-opacity duration-300"
                     style={{
@@ -83,26 +82,27 @@ export default function ProcessSection({ onStartProject }: ProcessSectionProps) 
                     }}
                   />
 
-                  <div className="relative z-10">
-                    {/* Numbered Colored Circle Badge */}
+                  <div className="relative z-10 flex sm:block items-center gap-4">
                     <motion.div
                       animate={isHovered ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { scale: 1 }}
                       transition={{ duration: 0.45 }}
                       style={{ backgroundColor: step.badgeColor }}
-                      className="w-[52px] h-[52px] rounded-full flex items-center justify-center shadow-md mb-5"
+                      className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full flex items-center justify-center shadow-md shrink-0 sm:mb-5"
                     >
-                      <span className="font-nav-display text-[#17143a] text-[24px] leading-none">
+                      <span className="font-nav-display text-[#17143a] text-[20px] sm:text-[24px] leading-none">
                         {step.number}
                       </span>
                     </motion.div>
 
-                    <h3 className="font-nav-display text-white text-[34px] sm:text-[42px] leading-none mb-2.5">
-                      {step.title}
-                    </h3>
+                    <div>
+                      <h3 className="font-nav-display text-white text-[26px] sm:text-[42px] leading-none mb-1 sm:mb-2.5">
+                        {step.title}
+                      </h3>
 
-                    <p className="font-poppins text-[#e4e0ff] text-sm sm:text-[15px] leading-relaxed">
-                      {step.description}
-                    </p>
+                      <p className="font-poppins text-[#e4e0ff] text-xs sm:text-[15px] leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
               );

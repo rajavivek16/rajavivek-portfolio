@@ -5,7 +5,7 @@ export default function AboutAndSkillsSection() {
   return (
     <section
       id="about"
-      className="relative w-full bg-[#e8ff78] overflow-hidden pt-16 sm:pt-20 pb-20 sm:pb-28"
+      className="relative w-full bg-[#e8ff78] overflow-hidden pt-12 sm:pt-20 pb-16 sm:pb-28"
     >
       {/* Subtle Varen-inspired minimal dot matrix & noise overlay */}
       <div className="pointer-events-none absolute inset-0 bg-varen-dots-lime opacity-60" />
@@ -31,11 +31,11 @@ export default function AboutAndSkillsSection() {
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 flex justify-center lg:justify-start"
           >
-            <div className="relative w-full max-w-[320px] sm:max-w-[362px]">
+            <div className="relative w-full max-w-[250px] sm:max-w-[362px]">
               {/* Subtle animated ambient halo behind arch */}
               <motion.div
                 animate={{ scale: [1, 1.05, 1], opacity: [0.22, 0.36, 0.22] }}
@@ -96,10 +96,10 @@ export default function AboutAndSkillsSection() {
               <motion.div
                 initial={{ scale: 0, rotate: -35 }}
                 whileInView={{ scale: 1, rotate: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.2 }}
                 whileHover={{ scale: 1.12, rotate: 10 }}
-                className="absolute -top-2 -right-3 sm:top-2 sm:-right-7 w-[92px] h-[92px] sm:w-[107px] sm:h-[107px] flex items-center justify-center select-none cursor-default drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
+                className="absolute -top-2 -right-2 sm:top-2 sm:-right-7 w-[80px] h-[80px] sm:w-[107px] sm:h-[107px] flex items-center justify-center select-none cursor-default drop-shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
               >
                 <motion.img
                   src="/assets/starburst-badge.svg"
@@ -108,9 +108,9 @@ export default function AboutAndSkillsSection() {
                   height={105.831}
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-                  className="block max-w-none"
+                  className="block w-full h-full"
                 />
-                <span className="absolute font-hero-display text-[#3b3b3b] text-[26px] sm:text-[32px] leading-none whitespace-nowrap">
+                <span className="absolute font-hero-display text-[#3b3b3b] text-[22px] sm:text-[32px] leading-none whitespace-nowrap">
                   {PORTFOLIO_INFO.about.badge}
                 </span>
               </motion.div>
@@ -253,16 +253,16 @@ export default function AboutAndSkillsSection() {
                   transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -3, scale: 1.006 }}
                   style={{ background: category.background }}
-                  className="rounded-[22px] sm:rounded-[24px] px-5 sm:px-8 py-5 sm:py-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_14px_34px_rgba(0,0,0,0.12)]"
+                  className="rounded-[18px] sm:rounded-[24px] p-4 sm:px-8 sm:py-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_14px_34px_rgba(0,0,0,0.12)]"
                 >
                   <h4
                     style={{ color: category.textColor }}
-                    className="font-poppins font-semibold text-xl sm:text-2xl lg:text-[29px] tracking-[0.05em] mb-3.5 sm:mb-4"
+                    className="font-poppins font-semibold text-lg sm:text-2xl lg:text-[29px] tracking-[0.05em] mb-3 sm:mb-4"
                   >
                     {category.title}
                   </h4>
 
-                  <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
                     {category.pills.map((pill) => (
                       <motion.span
                         key={pill}
@@ -273,7 +273,7 @@ export default function AboutAndSkillsSection() {
                           color: category.pillText,
                           borderColor: category.pillBorder,
                         }}
-                        className="inline-flex items-center justify-center rounded-full border-[1.5px] px-4 sm:px-5 py-1.5 sm:py-2 font-poppins font-medium text-xs sm:text-sm md:text-[16px] leading-none cursor-default select-none transition-shadow hover:shadow-md"
+                        className="inline-flex items-center justify-center rounded-full border-[1.5px] px-3 py-1.5 sm:px-5 sm:py-2 font-poppins font-medium text-[11px] sm:text-sm md:text-[16px] leading-none cursor-default select-none transition-shadow hover:shadow-md"
                       >
                         {pill}
                       </motion.span>

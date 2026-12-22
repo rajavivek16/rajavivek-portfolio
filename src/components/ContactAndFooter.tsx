@@ -59,22 +59,22 @@ export default function ContactAndFooter({
               Let&apos;s create something worth remembering.
             </motion.p>
 
-            {/* Lime CTA Pills (#e8ff78) */}
+            {/* Lime CTA Pills (#e8ff78) — stacked full-width on narrow phones */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"
+              className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full max-w-[340px] sm:max-w-none"
             >
               <motion.button
                 type="button"
                 onClick={handleCopyEmail}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 bg-[#e8ff78] text-black px-5 sm:px-7 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:shadow-[5px_5px_0px_#000] transition-shadow cursor-pointer"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 bg-[#e8ff78] text-black px-5 sm:px-7 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:shadow-[5px_5px_0px_#000] transition-shadow cursor-pointer"
               >
-                <span className="font-nav-display text-[22px] sm:text-[30px] leading-none tracking-[0.02em]">
+                <span className="font-nav-display text-[20px] sm:text-[30px] leading-none tracking-[0.02em]">
                   {PORTFOLIO_INFO.email}
                 </span>
                 {copied ? (
@@ -90,9 +90,9 @@ export default function ContactAndFooter({
                 rel="noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 bg-[#e8ff78] text-black px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:shadow-[5px_5px_0px_#000] transition-shadow group"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#e8ff78] text-black px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:shadow-[5px_5px_0px_#000] transition-shadow group"
               >
-                <span className="font-nav-display text-[22px] sm:text-[30px] leading-none tracking-[0.02em]">
+                <span className="font-nav-display text-[20px] sm:text-[30px] leading-none tracking-[0.02em]">
                   LINKED IN
                 </span>
                 <span className="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 -rotate-[44.56deg] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -109,9 +109,9 @@ export default function ContactAndFooter({
                 onClick={onOpenContact}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 bg-black text-[#e8ff78] px-5 sm:px-7 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.22)] hover:shadow-[5px_5px_0px_#e8ff78] border border-white/15 transition-shadow cursor-pointer"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 bg-black text-[#e8ff78] px-5 sm:px-7 py-2.5 sm:py-3 shadow-[0_10px_24px_rgba(0,0,0,0.22)] hover:shadow-[5px_5px_0px_#e8ff78] border border-white/15 transition-shadow cursor-pointer"
               >
-                <span className="font-nav-display text-[22px] sm:text-[30px] leading-none tracking-[0.02em]">
+                <span className="font-nav-display text-[20px] sm:text-[30px] leading-none tracking-[0.02em]">
                   CONTACT ME
                 </span>
                 <Send className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -136,8 +136,8 @@ export default function ContactAndFooter({
 
       {/* FOOTER */}
       <footer className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
-          <div className="md:col-span-7">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 items-start">
+          <div className="col-span-2 md:col-span-7">
             <h3 className="font-footer-brand text-[#001a4b] text-[56px] sm:text-[78px] lg:text-[90px] leading-[0.9] tracking-[0.01em]">
               {PORTFOLIO_INFO.name}
             </h3>
@@ -152,7 +152,7 @@ export default function ContactAndFooter({
             </a>
           </div>
 
-          <div className="md:col-span-2 md:col-start-9">
+          <div className="col-span-1 md:col-span-2 md:col-start-9">
             <h4 className="font-poppins font-bold text-black text-lg sm:text-[20px] tracking-[-0.03em] mb-4">
               Explore
             </h4>
@@ -196,7 +196,7 @@ export default function ContactAndFooter({
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="col-span-1 md:col-span-2">
             <h4 className="font-poppins font-bold text-black text-lg sm:text-[20px] tracking-[-0.03em] mb-4">
               Contact
             </h4>

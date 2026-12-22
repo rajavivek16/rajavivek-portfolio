@@ -1,3 +1,43 @@
+@font-face {
+  font-family: 'Druk Cond Trial';
+  src: url('/fonts/DrukCond-SuperItalic-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Cond Trial';
+  src: url('/fonts/DrukCond-Super-Trial.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Trial';
+  src: url('/fonts/Druk-Bold-Trial.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dharma Gothic M';
+  src: url('/fonts/DharmaGothicM-BoldItalic.ttf') format('truetype');
+  font-weight: 700 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('/fonts/Coolvetica-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,20 +51,22 @@
   body {
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Display typography helpers matching Figma condensed brutalist aesthetic */
+/* Display typography helpers using self-hosted Druk & Coolvetica webfonts */
 .font-hero-display {
-  font-family: 'Druk Cond Trial', 'Barlow Condensed', 'Anton', sans-serif;
+  font-family: 'Druk Cond Trial', 'Barlow Condensed', sans-serif;
   font-weight: 900;
   font-style: italic;
   letter-spacing: 0.01em;
 }
 
 .font-nav-display {
-  font-family: 'Druk Trial', 'Barlow Condensed', 'Oswald', sans-serif;
-  font-weight: 800;
+  font-family: 'Druk Trial', 'Barlow Condensed', 'Poppins', sans-serif;
+  font-weight: 700;
+  font-style: normal;
   letter-spacing: 0.02em;
 }
 
@@ -36,13 +78,24 @@
 }
 
 .font-footer-brand {
-  font-family: 'Druk Cond Trial', 'Barlow Condensed', 'Anton', sans-serif;
+  font-family: 'Druk Cond Trial', 'Barlow Condensed', sans-serif;
   font-weight: 900;
+  font-style: normal;
   letter-spacing: 0.01em;
 }
 
 .font-email-display {
   font-family: 'Coolvetica', 'Space Grotesk', 'Poppins', sans-serif;
+  font-weight: 400;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom sleek scrollbar */

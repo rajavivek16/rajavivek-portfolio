@@ -196,8 +196,8 @@ export default function WorkPage({
                 </div>
               </div>
 
-              {/* Category Filter Pills from filenames (category) */}
-              <div className="flex flex-wrap gap-2">
+              {/* Category Filter Pills from filenames (category) — scrollable chip strip on mobile */}
+              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar pb-1 sm:pb-0 gap-2">
                 {(['All', ...GRAPHIC_CATEGORIES] as const).map((cat) => {
                   const isActive = activeGraphicCategory === cat;
                   return (
@@ -205,7 +205,7 @@ export default function WorkPage({
                       key={cat}
                       type="button"
                       onClick={() => setActiveGraphicCategory(cat)}
-                      className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      className={`relative shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#e8ff78] text-black border-black shadow-[3px_3px_0px_#000]'
                           : 'bg-white text-neutral-700 border-black/15 hover:border-black'
@@ -221,7 +221,7 @@ export default function WorkPage({
 
             <motion.div
               layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+              className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
             >
               <AnimatePresence mode="popLayout">
                 {filteredGraphic.map((item) => (

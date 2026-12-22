@@ -89,7 +89,7 @@ export default function WorksSection({
             onClick={() => onOpenWorkPage('graphic')}
             whileHover={{ scale: 1.04, x: 2 }}
             whileTap={{ scale: 0.97 }}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e8ff78] border border-black text-black font-poppins font-semibold text-xs sm:text-sm hover:shadow-[4px_4px_0px_#000] transition-shadow cursor-pointer"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e8ff78] border border-black text-black font-poppins font-semibold text-xs sm:text-sm hover:shadow-[4px_4px_0px_#000] transition-shadow cursor-pointer"
           >
             <span>Explore All 25 Works</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export default function WorksSection({
             if (info.offset.x < -45) handleNext();
             else if (info.offset.x > 45) handlePrev();
           }}
-          className="relative w-full h-[330px] sm:h-[430px] md:h-[460px] flex items-center justify-center touch-pan-y"
+          className="relative w-full h-[305px] sm:h-[430px] md:h-[460px] flex items-center justify-center touch-pan-y"
         >
           {GRAPHIC_CAROUSEL_ITEMS.map((item: GraphicWorkItem, idx: number) => {
             const offset = getOffset(idx);
@@ -112,7 +112,7 @@ export default function WorksSection({
 
             const scale =
               absOffset === 0 ? 1 : absOffset === 1 ? 0.8 : absOffset === 2 ? 0.64 : 0.51;
-            const stepX = isMobile ? 165 : 272;
+            const stepX = isMobile ? 148 : 272;
             const translateX =
               offset === 0
                 ? 0
@@ -152,7 +152,7 @@ export default function WorksSection({
                     setActiveIndex(idx);
                   }
                 }}
-                className={`absolute w-[235px] h-[298px] sm:w-[300px] sm:h-[380px] md:w-[330px] md:h-[418px] cursor-pointer overflow-hidden group bg-[#18181b] transition-shadow duration-300 ${
+                className={`absolute w-[220px] h-[278px] sm:w-[300px] sm:h-[380px] md:w-[330px] md:h-[418px] cursor-pointer overflow-hidden group bg-[#18181b] transition-shadow duration-300 ${
                   absOffset === 0
                     ? 'shadow-[0_26px_60px_rgba(110,99,255,0.28)] ring-2 ring-[#6e63ff]/40'
                     : 'shadow-[0_12px_28px_rgba(0,0,0,0.12)] brightness-[0.82]'
@@ -250,7 +250,7 @@ export default function WorksSection({
             onClick={() => onOpenWorkPage('uiux')}
             whileHover={{ scale: 1.04, x: 2 }}
             whileTap={{ scale: 0.97 }}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6e63ff] text-white font-poppins font-semibold text-xs sm:text-sm hover:shadow-[4px_4px_0px_#17143a] transition-shadow cursor-pointer"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6e63ff] text-white font-poppins font-semibold text-xs sm:text-sm hover:shadow-[4px_4px_0px_#17143a] transition-shadow cursor-pointer"
           >
             <span>Explore UI-UX Gallery</span>
             <ArrowUpRight className="w-4 h-4 text-[#e8ff78]" />
@@ -378,7 +378,7 @@ function UiUxCard({ item, onClick }: { item: UiUxWorkItem; onClick: () => void }
       onClick={onClick}
       whileHover={{ y: -6, scale: 1.02 }}
       transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-      className="relative w-[275px] h-[180px] sm:w-[355px] sm:h-[232px] lg:w-[409px] lg:h-[266px] bg-[#141418] shrink-0 overflow-hidden text-left group cursor-pointer shadow-sm hover:shadow-[0_18px_36px_rgba(110,99,255,0.24)] transition-shadow rounded-xl border border-black/10"
+      className="relative w-[250px] h-[164px] sm:w-[355px] sm:h-[232px] lg:w-[409px] lg:h-[266px] bg-[#141418] shrink-0 overflow-hidden text-left group cursor-pointer shadow-sm hover:shadow-[0_18px_36px_rgba(110,99,255,0.24)] transition-shadow rounded-xl border border-black/10"
     >
       <img
         src={item.image}
@@ -386,21 +386,21 @@ function UiUxCard({ item, onClick }: { item: UiUxWorkItem; onClick: () => void }
         loading="lazy"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 p-3.5 sm:p-5 flex flex-col justify-between">
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#e8ff78] text-[10px] sm:text-xs font-semibold text-black">
+          <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#e8ff78] text-[9px] sm:text-xs font-semibold text-black">
             {item.category}
           </span>
-          <span className="w-8 h-8 rounded-full bg-[#6e63ff] text-white flex items-center justify-center">
-            <ArrowUpRight className="w-4 h-4" />
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#6e63ff] text-white flex items-center justify-center">
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </span>
         </div>
 
         <div>
-          <h3 className="font-nav-display text-2xl sm:text-3xl text-white leading-none">
+          <h3 className="font-nav-display text-xl sm:text-3xl text-white leading-none">
             {item.title}
           </h3>
-          <div className="flex flex-wrap gap-1.5 mt-2">
+          <div className="hidden sm:flex flex-wrap gap-1.5 mt-2">
             {item.tags.map((tag) => (
               <span
                 key={tag}
