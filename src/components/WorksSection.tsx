@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import {
   GRAPHIC_CAROUSEL_ITEMS,
@@ -10,6 +10,7 @@ import {
   UiUxWorkItem,
 } from '../data/portfolioData';
 import { SelectedProject } from './ProjectModal';
+import ScrollRevealCard from './ScrollRevealCard';
 
 export type WorkTab = 'all' | 'graphic' | 'uiux' | 'projects';
 
@@ -24,6 +25,14 @@ export default function WorksSection({
 }: WorksSectionProps) {
   const [activeIndex, setActiveIndex] = useState(3);
   const [isMobile, setIsMobile] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: carouselScroll } = useScroll({
+    target: carouselRef,
+    offset: ['start end', 'end start'],
+  });
+  const carouselY = useTransform(carouselScroll, [0, 0.5, 1], [32, 0, -24]);
+  const carouselScale = useTransform(carouselScroll, [0, 0.4, 0.85], [0.95, 1, 0.98]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -98,7 +107,11 @@ export default function WorksSection({
       </div>
 
       {/* GRAPHIC DESIGN 3D COVERFLOW CAROUSEL */}
-      <div className="relative z-10 w-full py-4 sm:py-6 select-none">
+      <motion.div
+        ref={carouselRef}
+        style={{ y: carouselY, scale: carouselScale }}
+        className="relative z-10 w-full py-4 sm:py-6 select-none will-change-transform"
+      >
         <motion.div
           onPanEnd={(_e, info) => {
             if (info.offset.x < -45) handleNext();
@@ -152,6 +165,7 @@ export default function WorksSection({
                     setActiveIndex(idx);
                   }
                 }}
+                data-cursor={absOffset === 0 ? 'view' : undefined}
                 className={`absolute w-[220px] h-[278px] sm:w-[300px] sm:h-[380px] md:w-[330px] md:h-[418px] cursor-pointer overflow-hidden group bg-[#18181b] transition-shadow duration-300 ${
                   absOffset === 0
                     ? 'shadow-[0_26px_60px_rgba(110,99,255,0.28)] ring-2 ring-[#6e63ff]/40'
@@ -222,7 +236,7 @@ export default function WorksSection({
             <ChevronRight className="w-5 h-5 text-black" />
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* UI-UX SECTION HEADER */}
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-20 mt-20 sm:mt-28 mb-10 sm:mb-12">
@@ -312,58 +326,65 @@ export default function WorksSection({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-[880px] mx-auto">
           {FEATURED_PROJECTS.map((project, idx) => (
-            <motion.button
+            <ScrollRevealCard
               key={project.id}
-              type="button"
-              onClick={() => onSelectProject({ type: 'project', item: project })}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6, scale: 1.015 }}
-              whileTap={{ scale: 0.99 }}
-              style={{ backgroundColor: project.cardBg }}
-              className="rounded-[25px] p-4 sm:p-5 text-left flex flex-col justify-between group cursor-pointer shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.16)] transition-shadow"
+              index={idx}
+              parallaxOffset={28}
+              tiltAngle={6}
             >
-              {/* Top Row: Number + Circular White Arrow */}
-              <div className="flex items-center justify-between mb-3 px-1">
-                <span
-                  style={{ color: project.numberColor }}
-                  className="font-nav-display text-[32px] sm:text-[36px] leading-none"
-                >
-                  {project.number}
-                </span>
-                <span className="w-[42px] h-[42px] rounded-full bg-white text-black flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                  <ArrowUpRight className="w-5 h-5" />
-                </span>
-              </div>
+              <motion.button
+                type="button"
+                data-cursor="view"
+                onClick={() => onSelectProject({ type: 'project', item: project })}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6, scale: 1.015 }}
+                whileTap={{ scale: 0.99 }}
+                style={{ backgroundColor: project.cardBg }}
+                className="w-full h-full rounded-[25px] p-4 sm:p-5 text-left flex flex-col justify-between group cursor-pointer shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.16)] transition-shadow"
+              >
+                {/* Top Row: Number + Circular White Arrow */}
+                <div className="flex items-center justify-between mb-3 px-1">
+                  <span
+                    style={{ color: project.numberColor }}
+                    className="font-nav-display text-[32px] sm:text-[36px] leading-none"
+                  >
+                    {project.number}
+                  </span>
+                  <span className="w-[42px] h-[42px] rounded-full bg-white text-black flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </span>
+                </div>
 
-              {/* Inner White Rounded Preview Frame */}
-              <div className="w-full aspect-[382/223] rounded-[15px] bg-white overflow-hidden mb-3.5 shadow-inner">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+                {/* Inner White Rounded Preview Frame */}
+                <div className="w-full aspect-[382/223] rounded-[15px] bg-white overflow-hidden mb-3.5 shadow-inner">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
 
-              {/* Bottom Title & Tech Subtitle */}
-              <div className="px-1">
-                <h3
-                  style={{ color: project.titleColor }}
-                  className="font-nav-display text-[28px] sm:text-[36px] lg:text-[40px] leading-none"
-                >
-                  {project.title}
-                </h3>
-                <p
-                  style={{ color: project.subtitleColor }}
-                  className="font-poppins text-[10px] sm:text-[11px] font-medium tracking-wider uppercase mt-1"
-                >
-                  {project.subtitle}
-                </p>
-              </div>
-            </motion.button>
+                {/* Bottom Title & Tech Subtitle */}
+                <div className="px-1">
+                  <h3
+                    style={{ color: project.titleColor }}
+                    className="font-nav-display text-[28px] sm:text-[36px] lg:text-[40px] leading-none"
+                  >
+                    {project.title}
+                  </h3>
+                  <p
+                    style={{ color: project.subtitleColor }}
+                    className="font-poppins text-[10px] sm:text-[11px] font-medium tracking-wider uppercase mt-1"
+                  >
+                    {project.subtitle}
+                  </p>
+                </div>
+              </motion.button>
+            </ScrollRevealCard>
           ))}
         </div>
       </div>
@@ -375,6 +396,7 @@ function UiUxCard({ item, onClick }: { item: UiUxWorkItem; onClick: () => void }
   return (
     <motion.button
       type="button"
+      data-cursor="view"
       onClick={onClick}
       whileHover={{ y: -6, scale: 1.02 }}
       transition={{ type: 'spring', stiffness: 280, damping: 22 }}

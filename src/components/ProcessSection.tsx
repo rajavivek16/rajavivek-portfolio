@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/portfolioData';
 import LiquidWaveBg from './LiquidWaveBg';
+import ScrollRevealCard from './ScrollRevealCard';
 
 interface ProcessSectionProps {
   onStartProject: () => void;
@@ -63,48 +64,54 @@ export default function ProcessSection({ onStartProject }: ProcessSectionProps) 
             {PROCESS_STEPS.map((step, idx) => {
               const isHovered = hoveredStep === step.number;
               return (
-                <motion.div
+                <ScrollRevealCard
                   key={step.number}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  onMouseEnter={() => setHoveredStep(step.number)}
-                  onMouseLeave={() => setHoveredStep(null)}
-                  className="relative rounded-[20px] sm:rounded-[24px] bg-[#4337ed]/95 backdrop-blur-sm border border-[#786AFF] p-4 sm:p-6 min-h-0 sm:min-h-[215px] flex flex-col justify-between overflow-hidden cursor-default transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(23,20,58,0.42)]"
+                  index={idx}
+                  parallaxOffset={22}
+                  tiltAngle={7}
                 >
-                  <div
-                    className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl transition-opacity duration-300"
-                    style={{
-                      backgroundColor: step.badgeColor,
-                      opacity: isHovered ? 0.28 : 0.08,
-                    }}
-                  />
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -8, scale: 1.03 }}
+                    onMouseEnter={() => setHoveredStep(step.number)}
+                    onMouseLeave={() => setHoveredStep(null)}
+                    className="relative h-full rounded-[20px] sm:rounded-[24px] bg-[#4337ed]/95 backdrop-blur-sm border border-[#786AFF] p-4 sm:p-6 min-h-0 sm:min-h-[215px] flex flex-col justify-between overflow-hidden cursor-default transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(23,20,58,0.45)]"
+                  >
+                    <div
+                      className="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl transition-opacity duration-300"
+                      style={{
+                        backgroundColor: step.badgeColor,
+                        opacity: isHovered ? 0.28 : 0.08,
+                      }}
+                    />
 
-                  <div className="relative z-10 flex sm:block items-center gap-4">
-                    <motion.div
-                      animate={isHovered ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { scale: 1 }}
-                      transition={{ duration: 0.45 }}
-                      style={{ backgroundColor: step.badgeColor }}
-                      className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full flex items-center justify-center shadow-md shrink-0 sm:mb-5"
-                    >
-                      <span className="font-nav-display text-[#17143a] text-[20px] sm:text-[24px] leading-none">
-                        {step.number}
-                      </span>
-                    </motion.div>
+                    <div className="relative z-10 flex sm:block items-center gap-4">
+                      <motion.div
+                        animate={isHovered ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { scale: 1 }}
+                        transition={{ duration: 0.45 }}
+                        style={{ backgroundColor: step.badgeColor }}
+                        className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full flex items-center justify-center shadow-md shrink-0 sm:mb-5"
+                      >
+                        <span className="font-nav-display text-[#17143a] text-[20px] sm:text-[24px] leading-none">
+                          {step.number}
+                        </span>
+                      </motion.div>
 
-                    <div>
-                      <h3 className="font-nav-display text-white text-[26px] sm:text-[42px] leading-none mb-1 sm:mb-2.5">
-                        {step.title}
-                      </h3>
+                      <div>
+                        <h3 className="font-nav-display text-white text-[26px] sm:text-[42px] leading-none mb-1 sm:mb-2.5">
+                          {step.title}
+                        </h3>
 
-                      <p className="font-poppins text-[#e4e0ff] text-xs sm:text-[15px] leading-relaxed">
-                        {step.description}
-                      </p>
+                        <p className="font-poppins text-[#e4e0ff] text-xs sm:text-[15px] leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </ScrollRevealCard>
               );
             })}
           </div>

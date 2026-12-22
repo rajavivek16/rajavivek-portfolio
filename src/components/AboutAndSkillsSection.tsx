@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { PORTFOLIO_INFO, SKILL_CATEGORIES } from '../data/portfolioData';
+import ScrollRevealCard from './ScrollRevealCard';
 
 export default function AboutAndSkillsSection() {
   return (
@@ -245,41 +246,47 @@ export default function AboutAndSkillsSection() {
 
             <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
               {SKILL_CATEGORIES.map((category, index) => (
-                <motion.div
+                <ScrollRevealCard
                   key={category.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ y: -3, scale: 1.006 }}
-                  style={{ background: category.background }}
-                  className="rounded-[18px] sm:rounded-[24px] p-4 sm:px-8 sm:py-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_14px_34px_rgba(0,0,0,0.12)]"
+                  index={index}
+                  parallaxOffset={16}
+                  tiltAngle={5}
                 >
-                  <h4
-                    style={{ color: category.textColor }}
-                    className="font-poppins font-semibold text-lg sm:text-2xl lg:text-[29px] tracking-[0.05em] mb-3 sm:mb-4"
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -4, scale: 1.008 }}
+                    style={{ background: category.background }}
+                    className="rounded-[18px] sm:rounded-[24px] p-4 sm:px-8 sm:py-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]"
                   >
-                    {category.title}
-                  </h4>
+                    <h4
+                      style={{ color: category.textColor }}
+                      className="font-poppins font-semibold text-lg sm:text-2xl lg:text-[29px] tracking-[0.05em] mb-3 sm:mb-4"
+                    >
+                      {category.title}
+                    </h4>
 
-                  <div className="flex flex-wrap gap-2 sm:gap-3">
-                    {category.pills.map((pill) => (
-                      <motion.span
-                        key={pill}
-                        whileHover={{ scale: 1.07, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        style={{
-                          backgroundColor: category.pillBg,
-                          color: category.pillText,
-                          borderColor: category.pillBorder,
-                        }}
-                        className="inline-flex items-center justify-center rounded-full border-[1.5px] px-3 py-1.5 sm:px-5 sm:py-2 font-poppins font-medium text-[11px] sm:text-sm md:text-[16px] leading-none cursor-default select-none transition-shadow hover:shadow-md"
-                      >
-                        {pill}
-                      </motion.span>
-                    ))}
-                  </div>
-                </motion.div>
+                    <div className="flex flex-wrap gap-2 sm:gap-3">
+                      {category.pills.map((pill) => (
+                        <motion.span
+                          key={pill}
+                          whileHover={{ scale: 1.07, y: -2 }}
+                          whileTap={{ scale: 0.97 }}
+                          style={{
+                            backgroundColor: category.pillBg,
+                            color: category.pillText,
+                            borderColor: category.pillBorder,
+                          }}
+                          className="inline-flex items-center justify-center rounded-full border-[1.5px] px-3 py-1.5 sm:px-5 sm:py-2 font-poppins font-medium text-[11px] sm:text-sm md:text-[16px] leading-none cursor-default select-none transition-shadow hover:shadow-md"
+                        >
+                          {pill}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </ScrollRevealCard>
               ))}
             </div>
           </div>

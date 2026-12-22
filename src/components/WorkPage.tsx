@@ -10,6 +10,7 @@ import {
 } from '../data/portfolioData';
 import Navbar, { PageView } from './Navbar';
 import ContactAndFooter from './ContactAndFooter';
+import ScrollRevealCard from './ScrollRevealCard';
 import { SelectedProject } from './ProjectModal';
 import { WorkTab } from './WorksSection';
 
@@ -228,6 +229,7 @@ export default function WorkPage({
                   <motion.button
                     key={item.id}
                     layout
+                    data-cursor="view"
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.92 }}
@@ -292,16 +294,22 @@ export default function WorkPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {ALL_UIUX_WORKS.map((item, idx) => (
-                <motion.button
+                <ScrollRevealCard
                   key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: (idx % 6) * 0.05 }}
-                  whileHover={{ y: -6 }}
-                  onClick={() => onSelectProject({ type: 'uiux', item })}
-                  className="group rounded-2xl overflow-hidden bg-white border border-black/10 text-left cursor-pointer shadow-sm hover:shadow-[0_20px_42px_rgba(110,99,255,0.16)] transition-all"
+                  index={idx}
+                  parallaxOffset={20}
+                  tiltAngle={5}
                 >
+                  <motion.button
+                    data-cursor="view"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.45, delay: (idx % 6) * 0.05 }}
+                    whileHover={{ y: -6 }}
+                    onClick={() => onSelectProject({ type: 'uiux', item })}
+                    className="w-full h-full group rounded-2xl overflow-hidden bg-white border border-black/10 text-left cursor-pointer shadow-sm hover:shadow-[0_20px_42px_rgba(110,99,255,0.16)] transition-all"
+                  >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
                     <img
                       src={item.image}
@@ -334,7 +342,8 @@ export default function WorkPage({
                       ))}
                     </div>
                   </div>
-                </motion.button>
+                  </motion.button>
+                </ScrollRevealCard>
               ))}
             </div>
           </section>
@@ -357,18 +366,24 @@ export default function WorkPage({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {FEATURED_PROJECTS.map((project, idx) => (
-                <motion.button
+                <ScrollRevealCard
                   key={project.id}
-                  type="button"
-                  onClick={() => onSelectProject({ type: 'project', item: project })}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.07 }}
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  style={{ backgroundColor: project.cardBg }}
-                  className="rounded-[25px] p-5 text-left flex flex-col justify-between group cursor-pointer shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.16)] transition-shadow"
+                  index={idx}
+                  parallaxOffset={26}
+                  tiltAngle={6}
                 >
+                  <motion.button
+                    type="button"
+                    data-cursor="view"
+                    onClick={() => onSelectProject({ type: 'project', item: project })}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: idx * 0.07 }}
+                    whileHover={{ y: -6, scale: 1.01 }}
+                    style={{ backgroundColor: project.cardBg }}
+                    className="w-full h-full rounded-[25px] p-5 text-left flex flex-col justify-between group cursor-pointer shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_22px_48px_rgba(0,0,0,0.16)] transition-shadow"
+                  >
                   <div className="flex items-center justify-between mb-3 px-1">
                     <span
                       style={{ color: project.numberColor }}
@@ -404,7 +419,8 @@ export default function WorkPage({
                       {project.subtitle}
                     </p>
                   </div>
-                </motion.button>
+                  </motion.button>
+                </ScrollRevealCard>
               ))}
             </div>
           </section>

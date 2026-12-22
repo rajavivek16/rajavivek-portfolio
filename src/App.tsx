@@ -6,6 +6,7 @@ import AboutAndSkillsSection from './components/AboutAndSkillsSection';
 import ProcessSection from './components/ProcessSection';
 import WorksSection, { WorkTab } from './components/WorksSection';
 import ContactAndFooter from './components/ContactAndFooter';
+import CursorDotTrail from './components/CursorDotTrail';
 import type { SelectedProject } from './components/ProjectModal';
 import { PageView } from './components/Navbar';
 
@@ -107,6 +108,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full bg-white text-black selection:bg-[#e8ff78] selection:text-black">
+      {/* Expressive Cursor Dot Trail */}
+      <CursorDotTrail />
+
       {/* Top Scroll Progress Indicator */}
       <motion.div
         style={{ scaleX }}
